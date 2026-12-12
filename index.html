@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="favicon.svg" alt="Логотип Quote Generator" class="logo">
+      <h1>Quote Generator</h1>
+      <p>Генератор цитат: вдохновение каждый день</p>
+    </header>
+
+    <!-- Цитата дня -->
+    <section class="card qod">
+      <span class="badge">Цитата дня</span>
+      <blockquote id="qodText">Загрузка...</blockquote>
+      <cite id="qodAuthor"></cite>
+      <div class="actions">
+        <button class="btn small" id="qodFav">☆ В избранное</button>
+        <button class="btn small ghost" id="qodCopy">Копировать</button>
+      </div>
+    </section>
+
+    <!-- Генератор -->
+    <section class="card">
+      <div class="controls">
+        <label for="category">Категория</label>
+        <select id="category">
+          <option value="">Любая</option>
+          <option value="motivation">Мотивация</option>
+          <option value="love">Любовь</option>
+          <option value="life">Жизнь</option>
+          <option value="success">Успех</option>
+          <option value="philosophy">Философия</option>
+        </select>
+        <label for="language">Язык</label>
+        <select id="language">
+          <option value="all">Любой</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+        </select>
+        <button class="btn" id="newQuote">Новая цитата</button>
+      </div>
+
+      <div class="quote-box" id="quoteBox">
+        <blockquote id="quoteText">Нажмите «Новая цитата»</blockquote>
+        <cite id="quoteAuthor"></cite>
+        <span class="tag" id="quoteTag"></span>
+      </div>
+
+      <div class="actions">
+        <button class="btn small" id="favBtn">☆ В избранное</button>
+        <button class="btn small ghost" id="copyBtn">Копировать</button>
+        <button class="btn small ghost" id="shareBtn">Поделиться</button>
+      </div>
+
+      <div class="share-links" id="shareLinks" hidden>
+        <a id="shareTelegram" target="_blank" rel="noopener">Telegram</a>
+        <a id="shareWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="shareTwitter" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+    </section>
+
+    <!-- Поиск -->
+    <section class="card">
+      <h2>Поиск цитат</h2>
+      <form class="search" id="searchForm">
+        <input type="text" id="searchInput" placeholder="Автор или слово: Эйнштейн, Толстой, love...">
+        <button class="btn" type="submit">Найти</button>
+      </form>
+      <div id="searchResults" class="list"></div>
+    </section>
+
+    <!-- Избранное -->
+    <section class="card">
+      <h2>Избранные цитаты <span id="favCount" class="count">0</span></h2>
+      <div id="favList" class="list"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
